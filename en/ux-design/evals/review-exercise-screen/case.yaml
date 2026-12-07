@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-exercise-screen
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A review report with a summary, problems ordered by priority (high, medium, low) with concrete
+  fixes, what already works and one next step. It catches the serious problems of the screen for
+  patients with brain injury: feedback by color only, small and crowded buttons, a time limit with no
+  pause, long instructions, an unlabeled field and an exit button that wipes progress without warning.

@@ -1,94 +1,98 @@
-# UX Design Skill para Claude
+# UX Design Skill for Claude
 
-**Una skill de Claude que diseña y revisa interfaces que no hacen pensar.**
+**A Claude skill that designs and reviews interfaces that don't make people think.**
 
-Esta skill convierte los principios de la usabilidad web (*Don't Make Me Think*, de Steve Krug, y una biblioteca de guías de UX sobre proceso, patrones, móvil, accesibilidad e investigación) en un método que Claude aplica solo cada vez que diseña, construye o revisa una web o una app.
+🇬🇧 English · 🇪🇸 [Español](README.es.md)
 
-Está escrita en **castellano** y tiene un apartado propio de **accesibilidad cognitiva**: cómo diseñar para personas con dificultades de atención, memoria o fatiga (daño cerebral adquirido, personas mayores, rehabilitación).
+This skill turns the principles of web usability (Steve Krug's *Don't Make Me Think* plus a library of UX guides on process, patterns, mobile, accessibility and research) into a method Claude applies automatically whenever it designs, builds or reviews a web page or an app.
 
-> 🇬🇧 *English summary below.*
+It comes in **English and Spanish**, and includes a dedicated section on **cognitive accessibility**: how to design for people with attention, memory or fatigue difficulties (acquired brain injury, older adults, rehabilitation). That section comes from clinical neurorehabilitation practice.
 
 ---
 
-## Qué hace
+## What it does
 
-| Encargo | Qué hace Claude con la skill |
+| Task | What Claude does with the skill |
 |---|---|
-| **Revisar una pantalla** (captura, HTML, URL) | Aplica las pruebas de los 5 segundos y del «maletero», recorre la tarea principal y entrega un informe con los problemas ordenados por prioridad alta, media o baja. Cada problema lleva una propuesta concreta. |
-| **Diseñar o construir una app** | Define el problema y escribe el flujo en texto antes de dibujarlo. Se ocupa primero de la estructura y después de la estética, contempla los estados vacíos, de carga y de error, y se autorrevisa antes de entregar. |
-| **Test de usabilidad** | Elige el método de investigación y monta un test ligero al estilo Krug: 3 participantes, guion para el facilitador, tareas sin pistas y conclusiones el mismo día. |
-| **¿Añadimos esta funcionalidad?** | Parte de que la respuesta es «no» y aplica 8 pasos de validación: qué problema resuelve, cómo medir el éxito, maqueta, lanzamiento parcial y decisión. |
-| **Proceso y estrategia UX** | Personas, user stories y job stories, journey maps, wireframes, prototipos, sprints de diseño, UX ágil y métricas. |
+| **Review a screen** (screenshot, HTML, URL) | Runs the 5-second test and the "trunk test", walks through the main task, and returns a report with problems ranked high, medium or low. Every problem comes with a concrete fix. |
+| **Design or build an app** | Defines the problem and writes the flow in text before drawing it. Puts structure before aesthetics, covers empty, loading and error states, and reviews its own work before delivering. |
+| **Usability test** | Picks the research method and sets up a lightweight Krug-style test: 3 participants, a facilitator script, hint-free tasks and a same-day debrief. |
+| **Should we add this feature?** | Starts from "no" and applies 8 validation steps: what problem it solves, how to measure success, a mockup, a partial release, then a decision. |
+| **UX process and strategy** | Personas, user and job stories, journey maps, wireframes, prototypes, design sprints, agile UX and metrics. |
 
-### Ejemplo
+### Example
 
-> «Revisa la usabilidad de esta pantalla de mi app de entrenamiento de atención. La usan pacientes con daño cerebral desde una tablet.»
+> "Review the usability of this screen from my attention-training app. It's used by brain-injury patients on a tablet."
 
-Claude devuelve un informe de este tipo:
+Claude returns a report like this:
 
 ```
-## Resumen
-El paciente no puede saber qué tiene que buscar ni si lo está haciendo bien...
+## Summary
+The patient can't tell what they're supposed to look for or whether they're doing it right...
 
-## Problemas, por prioridad
-### Alta
-- [Feedback] Acierto/error solo con verde/rojo → invisible con daltonismo →
-  añadir ✓/✗ dentro de la celda y sonido suave desactivable.
-- [Cuadrícula] Celdas de 32 px con 2 px de separación → errores de pulsación →
-  celdas de 56 px con 8 px de separación.
+## Problems by priority
+### High
+- [Feedback] Right/wrong shown only in green/red → invisible to color-blind users →
+  add ✓/✗ inside the cell and an optional soft sound.
+- [Grid] 32 px cells with 2 px gaps → mis-taps →
+  56 px cells with 8 px gaps.
 ...
 ```
 
 ---
 
-## Instalación
+## Installation
+
+Pick one language and install it. Both versions are named `ux-design`, so don't install the two at once.
 
 **Claude Code**
 
 ```bash
 git clone https://github.com/jomatorralba/ux-design-skill.git
-cp -r ux-design-skill/ux-design ~/.claude/skills/
+cp -r ux-design-skill/en/ux-design ~/.claude/skills/     # English
+# or
+cp -r ux-design-skill/es/ux-design ~/.claude/skills/     # Español
 ```
 
-(o dentro de `.claude/skills/` de un proyecto concreto).
+You can also copy it into a project's `.claude/skills/` folder.
 
-**Claude.ai / app de escritorio**
+**Claude.ai / desktop app**
 
-Descarga [`ux-design.skill`](ux-design.skill) de este repositorio (o comprime la carpeta `ux-design/` en un `.zip`) y súbelo en la sección de Skills de los ajustes.
+Download [`ux-design-en.skill`](ux-design-en.skill) or [`ux-design-es.skill`](ux-design-es.skill) and upload it in the Skills section of settings. The file is a zip, so you can also zip the folder yourself.
 
-Una vez instalada, Claude la activa solo cuando hace falta. No hay que invocarla.
+Once installed, Claude uses the skill whenever it's relevant. You don't need to call it.
 
 ---
 
-## Estructura
+## Structure
 
 ```
-ux-design/
-├── SKILL.md                         # Principios centrales y flujos de trabajo
-├── references/
-│   ├── checklist-revision.md        # Lista de comprobación para auditar interfaces
-│   ├── patrones-y-movil.md          # Patrones, formularios, móvil, microinteracciones, onboarding, gamificación
-│   ├── accesibilidad.md             # WCAG básico + accesibilidad cognitiva
-│   ├── investigacion-y-tests.md     # Métodos, entrevistas, test de usabilidad, guion
-│   └── proceso-y-estrategia.md      # Proceso, entregables, validar funcionalidades, métricas
-└── evals/                           # Casos de prueba (formato de `claude plugin eval`)
+en/ux-design/                       es/ux-design/
+├── SKILL.md                        ├── SKILL.md
+├── references/                     ├── references/
+│   ├── review-checklist.md         │   ├── checklist-revision.md
+│   ├── patterns-and-mobile.md      │   ├── patrones-y-movil.md
+│   ├── accessibility.md            │   ├── accesibilidad.md
+│   ├── research-and-testing.md     │   ├── investigacion-y-tests.md
+│   └── process-and-strategy.md     │   └── proceso-y-estrategia.md
+└── evals/                          └── evals/
 ```
 
-Los documentos de referencia se cargan solo cuando el paso lo requiere (*progressive disclosure*), para que la skill no ocupe contexto innecesario.
+`SKILL.md` holds the core principles and workflows. The reference files load only when a step needs them (*progressive disclosure*), so the skill keeps Claude's context lean.
 
-## Pruebas
+## Tests
 
-En `ux-design/evals/` hay casos de prueba reales con criterios verificables. Con Claude Code se pueden ejecutar así:
+Each version has test cases with verifiable criteria in `evals/` (the `claude plugin eval` format). With Claude Code:
 
 ```bash
-cd ux-design && claude plugin eval . --allow-tools Write,Edit,Bash --scaffold
+cd en/ux-design && claude plugin eval . --allow-tools Write,Edit,Bash --scaffold
 ```
 
 ---
 
-## Fuentes
+## Sources
 
-La skill es una **síntesis propia, redactada desde cero**, a partir de la lectura de estas obras. No contiene reproducciones de sus textos. Para profundizar, recomiendo leer los originales:
+The skill is an **original synthesis, written from scratch** after reading these works. It doesn't reproduce their text. To go deeper, read the originals:
 
 - Steve Krug, *Don't Make Me Think, Revisited* (New Riders, 2014)
 - UXPin: *The Guide to UX Design Process & Documentation*, *UX Design Process Best Practices*, *The Elements of Successful UX Design*, *The Field Guide to UX Strategy*, *UX Design for Startups*, *Designing Better UX with UI Patterns*, *UX Design 2015–2016*, *Timeless UX Design Trends*, *UX Gamification Redefined*, *Agile UX in the Enterprise*, *3 Common UX Mistakes*, *10 Pro Tips to a Smarter UX Design Process*
@@ -97,27 +101,19 @@ La skill es una **síntesis propia, redactada desde cero**, a partir de la lectu
 - Usabilla: *Idiot Buttons – The Placebo in UX Design*
 - *Mobile Commerce UX Design Best Practices*
 - *Getting Started with UX Design Process & Documentation*
-- *8 Steps to Building Features Your Users Actually Want* (basado en *Running Lean*, de Ash Maurya)
+- *8 Steps to Building Features Your Users Actually Want* (based on Ash Maurya's *Running Lean*)
 
-Este proyecto no está afiliado a ninguno de los autores ni editoriales mencionados.
+This project isn't affiliated with any of the authors or publishers listed.
 
 ---
 
-## Autor
+## Author
 
-**José María Torralba Muñoz**: neuropsicólogo clínico y CEO de **Neuroinn** (Granada), donde desarrolla rehabilitación con realidad virtual, evaluación neuropsicológica y software clínico.
+**José María Torralba Muñoz** is a clinical neuropsychologist and CEO of **Neuroinn** (Granada, Spain). He builds VR-based rehabilitation, neuropsychological assessment tools and clinical software.
 GitHub: [@jomatorralba](https://github.com/jomatorralba)
 
-Creada con la ayuda de Claude y su *skill-creator*.
+Built with Claude and its *skill-creator*.
 
-## Licencia
+## License
 
-[MIT](LICENSE): úsala, modifícala y compártela libremente. Si te resulta útil, una ⭐ siempre se agradece.
-
----
-
-## 🇬🇧 English summary
-
-**UX Design Skill for Claude**: a Claude skill (written in Spanish) that applies Steve Krug's *Don't Make Me Think* principles and a library of UX guides whenever Claude designs, builds or reviews a web page or app. It produces prioritized usability reviews with concrete fixes, plans lightweight usability tests, validates feature requests and covers UX process and strategy. It includes a dedicated section on **cognitive accessibility** (attention, memory and fatigue), drawn from clinical neurorehabilitation practice.
-
-Install: copy `ux-design/` to `~/.claude/skills/` (Claude Code), or upload `ux-design.skill` in the Skills section of Claude.ai settings. MIT licensed.
+[MIT](LICENSE): free to use, modify and share. If you find it useful, a ⭐ is always appreciated.
