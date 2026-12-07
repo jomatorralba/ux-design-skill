@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: revisar-pantalla-ejercicio
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Informe de revisión en castellano con resumen, problemas ordenados por prioridad (alta, media, baja)
+  con propuestas concretas, lo que ya funciona y un siguiente paso. Detecta los problemas graves de la
+  pantalla para pacientes con DCA: feedback solo por color, botones pequeños y juntos, límite de tiempo
+  sin pausa, instrucciones largas, campo sin etiqueta y botón de salir que borra el progreso sin aviso.

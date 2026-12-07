@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Atención - Ejercicio 3</title>
+<style>
+  body { font-family: Arial, sans-serif; font-size: 13px; background: #f4f4f4; color: #999; margin: 0; }
+  header { background: #2b6cb0; color: #fff; padding: 6px; display: flex; justify-content: space-between; }
+  header .salir { font-size: 11px; color: #fff; cursor: pointer; }
+  .banner { background: #fffbe6; padding: 8px; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .3 } }
+  .instr { padding: 10px; line-height: 1.1; }
+  .timer { position: fixed; top: 40px; right: 10px; font-size: 22px; color: red; }
+  .grid { display: grid; grid-template-columns: repeat(6, 32px); gap: 2px; padding: 10px; }
+  .grid div { width: 32px; height: 32px; background: #ddd; display: flex; align-items: center; justify-content: center; }
+  .ok { background: #9ae6b4 !important; }
+  .ko { background: #feb2b2 !important; }
+  input { border: 1px solid #eee; padding: 4px; }
+  .btns button { font-size: 11px; padding: 3px 6px; margin: 1px; }
+</style>
+</head>
+<body>
+<header><span>NeuroApp v2.3 · Módulo ATN-03</span><span class="salir" onclick="location.reload()">salir</span></header>
+<div class="banner">¡Nueva versión! Descubre las novedades en el menú de configuración avanzada.</div>
+<div class="instr">
+  En este ejercicio deberá localizar y seleccionar, en el menor tiempo posible, todas las letras objetivo que aparecen en la cuadrícula inferior, teniendo en cuenta que únicamente se consideran objetivo aquellas letras que coinciden con el estímulo indicado al inicio del ensayo y que no van precedidas de un distractor, salvo en los bloques impares, en los que la regla se invierte. Las respuestas incorrectas penalizan la puntuación final y el tiempo restante se descuenta automáticamente. Al finalizar pulse Validar.
+</div>
+<div class="timer" id="t">30</div>
+<div class="grid" id="g"></div>
+<div style="padding:10px"><input placeholder="Observaciones"></div>
+<div class="btns" style="padding:10px">
+  <button onclick="location.reload()">Reiniciar</button><button onclick="validar()">Validar</button><button onclick="location.reload()">Borrar</button>
+</div>
+<script>
+  const letras = "AXBXCXAXBXCXAXBXCXAXBXCXAXBXCXAXBX".split("");
+  const g = document.getElementById("g");
+  letras.forEach(l => { const d = document.createElement("div"); d.textContent = l;
+    d.onclick = () => d.classList.add(l === "X" ? "ok" : "ko"); g.appendChild(d); });
+  let s = 30; setInterval(() => { if (s > 0) document.getElementById("t").textContent = --s; else validar(); }, 1000);
+  function validar(){ document.body.innerHTML = "<p>Fin</p>"; }
+</script>
+</body>
+</html>
